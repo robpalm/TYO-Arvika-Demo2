@@ -38,6 +38,7 @@ update_copperlist:
 	LEA	line_step_table,A0
 	LEA	color_table,A2
 	LEA	horizontal_scroll_table,A3
+        LEA     logo_shading,A4
 	MOVE.L	#$0001ff00,(A1)+
 	MOVE.B	D0,-4(A1)
 	MOVE.L	#$01003200,(A1)+
@@ -93,6 +94,15 @@ emit_copper_registers:
         MOVE.W  D6,(A1)+
 	MOVE.W	#$0102,(A1)+
 	MOVE.W	(A3)+,(A1)+
+        ; Light the seven nonzero logo indices with the tube's gradient.
+        ; Precomputed MOVE pairs avoid any per-frame colour arithmetic.
+        MOVE.L  (A4)+,(A1)+
+        MOVE.L  (A4)+,(A1)+
+        MOVE.L  (A4)+,(A1)+
+        MOVE.L  (A4)+,(A1)+
+        MOVE.L  (A4)+,(A1)+
+        MOVE.L  (A4)+,(A1)+
+        MOVE.L  (A4)+,(A1)+
 	ADDI.B	#$01,D0
 	CMPI.W	#$ffff,(A0)
 	BNE.W	emit_raster_wait

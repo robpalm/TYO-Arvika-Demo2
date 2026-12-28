@@ -133,6 +133,20 @@ This excludes CPU-only sections, operating-system memory and allocator overhead.
 
 The original hardcoded addresses `$70000` and `$7A000` have been replaced by dynamically derived pointers. Both high and low words of the bitplane addresses are generated for Copper, so the buffers no longer need to occupy a particular 64 KiB address range.
 
+## Director's Cut experiment (2026)
+
+The seven nonzero logo palette entries now follow the original tube's
+50-line Copper gradient. Each grey is scaled from 35% ambient light at
+the top and bottom to its original brightness in the centre ($EEE for
+the brightest entry). All logo bitplanes, distortion tables, motion,
+background colours and scrolltext remain unchanged.
+
+The colour MOVE pairs are precomputed in `src/logo-shading.i` and copied
+into the existing per-line Copper program. Regenerate them with
+`python3 tools/generate-logo-shading.py`; the assembler checks the
+table length and 4 KiB Copper buffer capacity. The lower scroller
+restores its original independent palette.
+
 ## Restoration Journey
 
 The starting point was a 73,068-byte file named `TYO-Arvika.dms`. Despite the extension, it was not a Disk Masher System archive. It was an Amiga HUNK executable containing a SABB-packed program. The original assembly source was no longer available.

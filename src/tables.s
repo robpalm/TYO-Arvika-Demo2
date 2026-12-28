@@ -7,6 +7,7 @@ line_step_table:
 	DC.L	$00010001,$00010001,$00010001,$00020001
 	DC.L	$00010001,$00020001,$00020002,$00020002
 	DC.L	$00030008
+line_step_table_end:
 	DC.W	$ffff
 ; Background shading values, masked by the generator to preserve the effect.
 color_table:
@@ -18,6 +19,7 @@ color_table:
 	DC.L	$09990999,$08880888,$07770777,$06660666
 	DC.L	$05550555,$04440444,$03330333
 	DS.L	1
+        include "src/logo-shading.i"
 ; BPLCON1 values: matching nibbles adjust fine scroll for both plane groups.
 horizontal_scroll_table:
 	DC.L	$00000022,$00440055,$00660066,$00770077

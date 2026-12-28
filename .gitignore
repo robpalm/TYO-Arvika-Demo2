@@ -15,3 +15,6 @@ __pycache__/
 /uae/
 
 # Do not ignore *.bin: assets/ and analysis/ contain required binary data.
+
+# Local emulator captures (historical analysis files remain tracked)
+/analysis/generated/

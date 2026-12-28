@@ -5,6 +5,7 @@ copper_template:
 	DC.L	$009400d0,$008e2c81,$0090f4c1,$01800000
 	DC.L	$01820222,$01840444,$01860666,$01880888
 	DC.L	$018a0aaa,$018c0ccc,$018e0eee,$fffffffe
+copper_template_end:
 ; Switch display geometry at raster line $F0 for the separate scroll area.
 ; The pointer value words below are patched after memory allocation.
 copper_scroll_section:
@@ -26,3 +27,5 @@ scroll_bpl2_lo: DC.W 0
 	DC.L	$01880333,$018a0666,$018c0999,$018e0ccc
 	DC.L	$01003200,$01020000,$01040000,$01080004
 	DC.L	$010a0004,$fffffffe
+
+copper_scroll_section_end:

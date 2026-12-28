@@ -15,6 +15,13 @@
 movement_direction: dc.w 1
         include "src/copper-data.s"
         include "src/tables.s"
+        ; Each of the 50 rows has 15 MOVEs, with a WAIT between rows.
+        ifne logo_shading_end-logo_shading-((line_step_table_end-line_step_table)/2)*28
+        fail "Logo shading must contain seven MOVE pairs per raster line"
+        endc
+        ifgt copper_template_end-copper_template-4+8+((line_step_table_end-line_step_table)/2)*64-4+8+copper_scroll_section_end-copper_scroll_section-COPPER_SIZE
+        fail "Director's Cut Copper list exceeds its Chip RAM allocation"
+        endc
         include "src/character-widths.s"
         include "src/music-state.s"
         include "src/music-song.s"
