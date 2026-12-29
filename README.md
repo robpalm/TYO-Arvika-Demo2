@@ -1,8 +1,8 @@
 # Vortex 42 Party Demo 2
 
-**The Young Ones (TYO) · Arvika, Sweden · May 1988 / 2026**
+**The Young Ones (TYO) · Arvika, Sweden · 15 May 1988 · Amiga OCS / Motorola 68000**
 
-*Restored and modernized by Fenzie in 2026.*
+*Restored and modernized in 2026 by Fenzie.*
 
 > An original Amiga demo, recovered from its packed executable and restored as readable Motorola 68000 assembly, 38 years later.
 
@@ -26,14 +26,6 @@ The demo combines a moving Copper-driven logo, a proportional bitmap scroller an
 |---|---|
 | Original | [Unchanged 1988 executable](original/TYO-Arvika-Demo2-1988) |
 | Refined | [Relocatable 68000 source](src/main.s), built as TYO-Arvika-Demo2-2026 |
-
-## Original Credits
-
-The scrolltext credits **Lorien** for the graphics and **The Black Adder** for the font. **Fenzie** is explicitly associated with the Copper work. Vyvyan and Aki the Driver also contribute to the scrolltext, as does a visiting Sensei of Ninjaforce. These are historical credits and appearances, not a reconstructed full assignment of development roles.
-
-The embedded replay identifies the SoundTracker V2.0c lineage associated with Jungle Command. The original music and sample data are preserved; a definitive composer attribution has not been established here.
-
-The scroll describes The Black Adder extracting music from *Sarcophaser* at the party. That passage alone does not establish that the track heard in this demo is the same one.
 
 ## Original Scrolltext
 
@@ -137,7 +129,7 @@ The original hardcoded addresses `$70000` and `$7A000` have been replaced by dyn
 
 The starting point was a 73,068-byte file named `TYO-Arvika.dms`. Despite the extension, it was not a Disk Masher System archive. It was an Amiga HUNK executable containing a SABB-packed program. The original assembly source was no longer available.
 
-The restoration was carried out by Robert Palmqvist (Fenzie, The Young Ones and later DefJam), with assistance from ChatGPT, using IRA, Python, vasm, vlink, VS Code, FS-UAE and Copperline. The central goal was to preserve the original audiovisual experience, not to rewrite the demo using modern graphics algorithms.
+I carried out the restoration with assistance from ChatGPT, using IRA, Python, vasm, vlink, VS Code, FS-UAE and Copperline. The central goal was to preserve the original audiovisual experience, not to rewrite the demo using modern graphics algorithms.
 
 ### From executable to source
 
@@ -346,22 +338,21 @@ Here `copperline-ctl` must be on PATH or invoked using its full path. The VS Cod
 
 ### Launch profiles
 
-| Emulator | Version | Machine | Kickstart | Start method |
-|---|---|---|---|---|
-| FS-UAE | Original | A1000 | 1.2 | Executable as floppy |
-| FS-UAE | Refined | A1000 | 1.2 | Executable as floppy |
-| FS-UAE | Refined | A500 | 1.3 | Executable as floppy |
-| Copperline | Original | A1000 | 1.2 | Bootstrap + Kickstart disk + demo ADF |
-| Copperline | Refined | A1000 | 1.2 | Bootstrap + Kickstart disk + demo ADF |
-| Copperline | Refined | A500 | 1.3 | Direct executable (`--run`, PAL) |
-| Copperline | Refined | A500 | 1.3 | ADF boot (separate `/ ADF` profile, PAL) |
-| Copperline | Refined | A500 | 1.3 | Amiga Assembly debug adapter |
+| Profile | Emulator | Machine / Kickstart | Start method |
+| --- | --- | --- | --- |
+| FS Original 1.2 | FS-UAE | A1000 / 1.2 | Boots generated original ADF |
+| FS 1.3 | FS-UAE | A500 / 1.3 | Boots generated ADF |
+| CL 1.3 | Copperline | A500 / 1.3 | Direct executable (`--run`, PAL) |
+| CL 1.3 ADF | Copperline | A500 / 1.3 | ADF boot, PAL |
+| CL 1.3 Debug | Copperline | A500 / 1.3 | Amiga Assembly debug adapter |
 
-The profile naming convention is `Emulator / Original or Refined / Machine / KS version [/ ADF or Debug]`. Refined runs build automatically through `preLaunchTask`; ADF runs use the corresponding ADF task. Original runs never assemble or modify the preserved executable.
+All profiles except FS Original 1.2 build the current branch automatically
+through `preLaunchTask`: Refined on main, or Director's Cut on the DC
+branch. Original runs never assemble or modify the preserved executable.
 
 Normal runs use the separately installed emulators and generic `node-terminal` launch profiles. The optional `amiga-assembly` debug profile uses `emulatorBin` and `copperlineAdapter` to locate Copperline and `copperline-ctl`, and points to the linked executable with line-debug information. The debug profile is a separate workflow, not a prerequisite for building or testing. Its successful operation has not yet been confirmed in the latest configuration.
 
-For Copperline A1000 profiles, select 512 KiB Chip RAM (`--chip 512K`). After the bootstrap loads Kickstart and the Workbench disk prompt appears, press `Cmd+D` to select the next disk in the playlist. The initial bootstrap delay is normal. The preserved Arvika executable currently fails in this Copperline configuration; the refined version works.
+For manual Copperline A1000 testing, select 512 KiB Chip RAM (`--chip 512K`). After the bootstrap loads Kickstart and the Workbench disk prompt appears, press `Cmd+D` to select the next disk in the playlist. The initial bootstrap delay is normal. The preserved Arvika executable currently fails in this Copperline configuration; the refined version works.
 
 ### Copperline: direct launch and ADF boot
 
@@ -431,7 +422,7 @@ See [tools/README.md](tools/README.md) for the complete preservation workflow.
 
 Special thanks to **[LinuxJedi](https://github.com/LinuxJedi)**, the developer of Copperline, for the exceptionally thorough investigation of [issue #1155](https://github.com/CopperlineHQ/Copperline/issues/1155) and for helping uncover and resolve a latent interrupt bug 38 years after the original release.
 
-Original demo, graphics, music and historical scrolltext belong to their respective creators. Restoration and documentation by Fenzie (Robert Palmqvist), with assistance from ChatGPT in 2026. No new licence is asserted here; obtain the relevant permissions before redistributing assets or applying a licence to the historical work.
+Original demo, graphics, music and historical scrolltext belong to their respective creators. I restored and documented the demo in 2026, with assistance from ChatGPT. No new licence is asserted here; obtain the relevant permissions before redistributing assets or applying a licence to the historical work.
 
 ### Further reading
 
@@ -442,3 +433,11 @@ Original demo, graphics, music and historical scrolltext belong to their respect
 - [Copperline](https://copperline.dev/)
 - [Amiga Assembly for VS Code](https://github.com/prb28/vscode-amiga-assembly)
 - [vlink](https://sun.hasenbraten.de/vlink/)
+
+## Original Credits
+
+The scrolltext credits **Lorien (Petrus Kärkkäinen)** for the graphics and **The Black Adder (Mårten Sundling)** for the font. The Copper work is explicitly associated with me, Mr Magoo / Fenzie (Robert Palmqvist), under the handle Fenzie. Vyvyan and Aki the Driver also contribute to the scrolltext, as does a visiting Sensei of Ninjaforce. These are historical credits and appearances, not a reconstructed full assignment of development roles.
+
+The embedded replay identifies the SoundTracker V2.0c lineage associated with Jungle Command. The original music and sample data are preserved; a definitive composer attribution has not been established here.
+
+The scroll describes The Black Adder extracting music from *Sarcophaser* at the party. That passage alone does not establish that the track heard in this demo is the same one.
